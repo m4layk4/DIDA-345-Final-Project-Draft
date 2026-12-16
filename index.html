@@ -683,6 +683,139 @@
       font-size: 22px;
       margin-bottom: 25px;
       }
+	.data-figure {
+		background-color: var(--cypress);
+	    padding: clamp(24px, 4vw, 45px);
+	    margin: 60px auto;
+	    border-top: 3px solid var(--oxblood);
+	    font-family: 'EB Garamond', serif;
+}
+
+	.data-figure h3 {
+	    font-size: 36px;
+	    color: var(--cream);
+}
+
+	.chart-description {
+	    font-size: 21px;
+	    color: var(--muted);
+}
+
+	.data-figure figcaption {
+	    font-size: 18px;
+	    margin-top: 30px;
+	    line-height: 1.5;
+}
+	  .gold {
+    	background-color: #C4AE88;
+}
+
+	.sage {
+    	background-color: #8EA08C;
+}
+
+	.cream {
+    	background-color: #ECE2D3;
+}
+
+	.crimson {
+	    background-color: #B86B70;
+}
+
+
+	.quick-chart {
+	    margin: 35px 0;
+}
+
+	.bar-label {
+	    display: flex;
+	    justify-content: space-between;
+	    gap: 15px;
+	    font-size: 22px;
+	    margin-bottom: 5px;
+	}
+	
+	.bar-track {
+	    background-color: var(--forest);
+	    height: 30px;
+	    margin-bottom: 22px;
+	}
+
+	.bar {
+	    height: 100%;
+	    background-color: #8EA08C;
+	}
+	
+	.bar.gold {
+	    background-color: var(--brass);
+	}
+	
+	
+
+
+	.tariff-chart {
+	    display: flex;
+	    justify-content: center;
+	    align-items: flex-start;
+	    gap: clamp(25px, 8vw, 90px);
+	    margin: 50px 0 30px;
+	}
+	
+	.tariff-column {
+	    width: 180px;
+	    text-align: center;
+	}
+	
+	.tariff-area {
+	    height: 280px;
+	    display: flex;
+	    align-items: flex-end;
+	    justify-content: center;
+	    border-bottom: 1px solid var(--muted);
+	}
+
+	.tariff-bar {
+	    position: relative;
+	    width: 85%;
+	}
+	
+	.tariff-bar span {
+	    position: absolute;
+	    top: -42px;
+	    left: 0;
+	    width: 100%;
+	    font-size: 30px;
+	    color: var(--cream);
+	}
+	
+	.tariff-column p {
+	    font-size: 24px;
+	    margin: 12px 0 0;
+	}
+	
+	.tariff-column small {
+	    font-size: 17px;
+	    color: var(--muted);
+}
+	  @media (max-width: 700px) {
+		  .bar-label,
+		  .legend-row {
+			  font-size: 17px;
+    }
+		  .data-figure h3 {
+			  font-size: 28px;
+    }
+		  .tariff-column p {
+			  font-size: 20px;
+    }
+		  .tariff-column small {
+			  font-size: 15px;
+    }
+		  .tariff-area {
+			  height: 220px;
+    }
+
+}
   </style>
 
 </head>
