@@ -797,6 +797,7 @@
 	    font-size: 17px;
 	    color: var(--muted);
 }
+
 	  @media (max-width: 700px) {
 		  .bar-label,
 		  .legend-row {
@@ -816,6 +817,14 @@
     }
 
 }
+	.chart-scale {
+	    display: flex;
+	    justify-content: space-between;
+	    font-family: 'EB Garamond', serif;
+	    font-size: 17px;
+	    color: var(--muted);
+	    margin-top: -10px;
+	}
   </style>
 
 </head>
@@ -1078,24 +1087,59 @@
                         <!-- Your writing -->
                 </p>
               </div>
-              <figure class="data-figure wrap">
-                <p class="eyebrow">
-                  Figure 03
-                </p>
-                <h3>
-                  [Visualization Title]
-                </h3>
-                <p class="chart-description">
-                  [Description of data]
-                </p>
-                <div class="chart-slot" id="chart-3">
-
-                        <!-- Insert D3 visualization here -->
-                </div>
-                <figcaption>
-                  Source: [Dataset]
-                </figcaption>
-              </figure>
+				<figure class="data-figure wrap">
+					<p class="eyebrow">
+						Figure 03 | Mineral Dependency
+					</p>
+					<h3>America's Dependence on Foreign Minerals</h3>
+					<p class="chart-description">
+						Estimated US net import reliance for selected
+        				minerals included in Pakistan's September 2025
+       					mineral agreement.
+					</p>
+					<div class="quick-chart">
+						<div class="bar-label">
+							<span>Antimony</span>
+							<span>91%</span>
+						</div>
+						<div class="bar-track">
+							<div class="bar gold"
+								style="width: 91%"></div>
+						</div>
+						<div class="bar-label">
+							<span>Rare Earth Compounds and Metals</span>
+							<span>67%</span>
+						</div>
+						<div class="bar-track">
+							<div class="bar gold"
+								style="width: 67%"></div>
+						</div>
+						<div class="bar-label">
+							<span>Refined Copper</span>
+							<span>57%</span>
+						</div>
+						<div class="bar-track">
+							<div class="bar gold"
+								style="width: 57%"></div>
+						</div>
+						<div class="chart-scale">
+							<span>0%</span>
+							<span>25%</span>
+							<span>50%</span>
+							<span>75%</span>
+							<span>100%</span>
+						</div>
+					</div>
+					<figcaption>
+						Source:
+						<a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=34"
+							target="_blank" rel="noopener noreferrer">
+							US Geological Survey,
+							Mineral Commodity Summaries 2026,Table 7.
+						</a>
+					</figcaption>
+				</figure>
+             
               <div class="prose">
                 <p>
                         <!-- Continue your writing -->
