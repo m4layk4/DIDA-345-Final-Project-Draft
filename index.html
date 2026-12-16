@@ -8,285 +8,847 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src = "https://cdn.jsdelivr.net/npm/chart.js@4"> </script>
-  <style>
 
-    .chart-container {
-      width:90%;
-      max-width: 800px;
-      margin: 50px auto;
-      text-align: center;
+
+
+
+  
+  <style>
+    :root {
+      --forest: #101E17;
+      --cypress: #293B2E;
+      --oxblood: #773B42;
+      --brass: #C4AE88;
+      --cream: #ECE2D3;
+  
+      --muted: #B9C0B2;
+      --rule: #536356;
+  
+      --heading: 'Cormorant Garamond', Georgia, serif;
+      --body: 'Source Serif 4', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+  
+      --wide: 1120px;
+      --reading: 700px;
+
 }
-    .chart-container h3 {
-      color: #002014;
-      font-size: 26px;
-      margin-bottom: 30px;
-      text-align: center;
+    * {
+      box-sizing: border-box;
 }
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
 }
-    .story-step {
-      scroll-margin-top: 100px;
+    body {
+      margin: 0;
+      background-color: var(--forest);
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 19px;
+      line-height: 1.8;
 }
+    ::selection {
+      background-color: var(--oxblood);
+      color: var(--cream);
+}
+    a {
+      color: var(--brass);
+      text-underline-offset: 5px;
+      transition: background-color 0.2s ease,
+                  color 0.2s ease;
+}
+    a:hover {
+      background-color: var(--oxblood);
+      color: var(--cream);
+}
+    a:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 5px;
+}
+    img,
+    svg {
+      max-width: 100%;
+}
+    figure {
+      margin: 0;
+}
+    .wrap {
 
+      width: min(
+          var(--wide),
+          calc(100% - 2 * clamp(20px, 5vw, 70px))
+      );
   
+      margin-inline: auto;
 
-
-    .eb-garamond-<uniquifier> {
-      font-family: "EB Garamond", serif;
-      font-optical-sizing: auto;
-      font-weight: 447;
-      font-style: normal;
-    }
-   
-
-    .main-title {
-      font-family: 'EB Garamond', serif;
-      font-size: 60px;
-      text-align: center;
-      color: #01411C;
-      text-shadow: #D4AF37;
-      margin-top: 80px;
-    }
-    .story-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      max-width: 1200px;
-      margin: auto;
-      gap: 50px;
 }
-    .story-visual {
-      position: sticky;
-      top: 20vh;
-      height: 60vh;
-      display: flex;
-      flex-direction: column;
+    .prose {
+
+      width: min(
+          var(--reading),
+          calc(100% - 40px)
+      );
+  
+      margin: clamp(44px, 7vw, 100px) auto;
+
+}
+    .prose p {
+      margin: 0 0 1.55em;
+}
+    .masthead {
+
+    display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
+      flex-wrap: wrap;
+  
+      padding: 20px 5%;
+  
+      gap: 20px;
+  
+      background-color: var(--forest);
+  
+      border-bottom: 3px solid var(--oxblood);
+
 }
-    #story-number {
-      font-family: 'EB Garamond', serif;
-      font-size: clamp(100px, 15vw, 200px);
-      color: #01411C;
-      transition: opacity 0.4s;
-  }
-    #story-label {
-      color: #8B3A3A;
-      font-size: 24px;
-      text-align: center;
+    .brand {
+
+      font-family: var(--sans);
+      font-size: 12px;
+  
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+  
+      color: var(--brass);
+
 }
-    .story-step {
-      min-height: 85vh;
+    nav {
+
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+  
+      font-family: var(--sans);
+      font-size: 14px;
+
+}
+    nav a {
+
+      color: var(--cream);
+  
+      text-decoration: none;
+      padding: 6px 14px;
+  
+      border-radius: 2px;
+  
+      transition: background-color 0.2s ease;
+
+}
+    nav a:hover,
+    nav a:focus-visible {
+  
+        background-color: var(--oxblood);
+        color: var(--cream);
+  
   }
-    .story-step h2 {
-      font-size: 36px;
-      color: #8B3A3A;
+    .hero {
+
+      padding-top: clamp(70px, 12vw, 170px);
+      padding-bottom: 90px;
+  
+      border-bottom: 1px solid var(--rule);
+
 }
-    .story-step p {
-      font-size: 20px;
-      line-height: 1.7;
+    h1,
+    h2,
+    h3,
+    blockquote {
+      font-family: var(--heading);
+      font-weight: 500;
+  
+      margin: 0;
+      line-height: 1.12;
+
 }
+    h1 {
 
+      font-size: clamp(64px, 10vw, 150px);
+      letter-spacing: -3px;
+  
+      margin: 30px 0;
 
+}
+    h1 em {
 
+      color: var(--brass);
+      font-weight: 400;
 
+}
     h2 {
-      color: #8B3A3A;
-      font-family: 'EB Garamond', serif;
-      font-size: 32px;
-      color: #8B3A3A;
-      margin-top: 65px;
-      margin-bottom: 30px;
-}
-    section {
-      padding: 30px 100px;
-      min-height: 350px;
-      scroll-margin-top: 30px;
-}
 
+      font-size: clamp(36px, 5vw, 65px);
+      letter-spacing: -1px;
+
+}
     h3 {
-      font-size: 30px;
-      color: #F8F8F8;
-    }
+      font-size: clamp(28px, 3vw, 38px);
 
-    h4{
-      color: #F8F8F8;
-    }
-    .gold-divider {
-      width: 80%;
-      max-width: 1100px;
-      height: 2px;
-      background-color: #D4AF37;
-      margin: 30px auto 20px;
 }
-    .main-nav {
-      display: flex;
-      justify-content: center;
+    .eyebrow {
+
+      font-family: var(--sans);
+  
+      color: var(--brass);
+  
+      font-size: 12px;
+      font-weight: 500;
+  
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      line-height: 1.5;
+
+}
+    .dek {
+
+      font-size: clamp(20px, 2.4vw, 28px);
+  
+      max-width: 720px;
+      line-height: 1.5;
+
+}
+    .byline {
+
+      color: var(--muted);
+  
+      font-family: var(--sans);
+      font-size: 13px;
+
+}
+    .opening {
+
+      margin-top: 90px;
+
+}
+    .lead {
+
+      font-size: 23px;
+      line-height: 1.75;
+
+}
+    .lead::first-letter {
+
+      float: left;
+  
+      font-family: var(--heading);
+      font-size: 90px;
+  
+      color: var(--brass);
+  
+      line-height: 0.8;
+  
+      padding-right: 12px;
+      padding-top: 10px;
+
+}
+    .chapter {
+
+      background-color: var(--cypress);
+  
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+
+}
+    .chapter-inner {
+
+      display: grid;
+  
+      grid-template-columns:
+          minmax(0, 0.9fr)
+          minmax(0, 1fr);
+  
       align-items: center;
-      flex-wrap: wrap;
-      gap: 30px;
-      padding: 10px 20px 25px;
-}
-    .main-nav a {
-      font-family: 'EB Garamond', serif;
-      font-size: 20px;
-      color: #000080;
-      text-decoration: none;
-      transition: color 0.3s ease;
-}
-    .main-nav a:hover {
-      color: #D4AF37;
-      text-decoration: underline;
-      text-underline-offset: 6px;
-}
-    .main-nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
   
-      background-color: #F5EBD7;
-      padding: 18px 25px;
+      gap: clamp(20px, 5vw, 64px);
   
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 30px;
-  
-      border-bottom: 1px solid #D4AF37;
-}
+      padding-top: 70px;
+      padding-bottom: 70px;
 
-    footer {
-      text-align: center;
-      padding: 40px;
 }
-    footer a {
-      font-family: 'EB Garamond', serif;
-      font-size: 20px;
-      color: #000080;
-      text-decoration: none;
-}
+    .chapter-date {
 
-    footer a:hover {
-      color: #D4AF37;
-      text-decoration: underline;
-      text-underline-offset: 6px;
+      font-family: var(--heading);
+      font-size: clamp(100px, 16vw, 220px);
+  
+      color: var(--brass);
+  
+      line-height: 0.9;
+      letter-spacing: -5px;
+
+}
+    .chapter-dek {
+
+      color: var(--muted);
+  
+      font-size: 18px;
+      line-height: 1.6;
+
+}
+    .feature {
+
+      display: grid;
+  
+      grid-template-columns:
+          minmax(0, 0.8fr)
+          minmax(0, 1.4fr);
+  
+      align-items: center;
+  
+      gap: clamp(24px, 5vw, 70px);
+  
+      padding-top: 60px;
+      padding-bottom: 60px;
+  
+      border-top: 2px solid var(--oxblood);
+      border-bottom: 2px solid var(--oxblood);
+
+}
+    .feature blockquote {
+
+      font-size: clamp(55px, 7vw, 110px);
+  
+      color: var(--brass);
+  
+      font-style: italic;
+      letter-spacing: -2px;
+
+}
+    .credit {
+
+      font-family: var(--sans);
+      font-size: 14px;
+  
+      color: var(--cream);
+
+}
+    .video-context {
+
+      font-size: 17px;
+      color: var(--muted);
+
+}
+    .video-frame {
+
+      aspect-ratio: 16 / 9;
+  
+      background-color: #090E0B;
+  
+      overflow: hidden;
+
+}
+    .video-frame iframe {
+
+      display: block;
+  
+      width: 100%;
+      height: 100%;
+  
+      border: none;
+
+}
+    figcaption {
+
+      font-family: var(--sans);
+      font-size: 13px;
+  
+      line-height: 1.6;
+      color: var(--muted);
+  
+      margin-top: 15px;
+
+}
+    .bridge {
+
+      padding-top: 70px;
+      padding-bottom: 70px;
+  
+      border-top: 1px solid var(--rule);
+
+}
+    .timeline {
+
+      list-style: none;
+  
+      padding: 0;
+      margin-top: 40px;
+
+}
+    .timeline li {
+
+      display: grid;
+  
+      grid-template-columns: 100px 1fr;
+  
+      gap: 25px;
+  
+      padding-top: 30px;
+      padding-bottom: 30px;
+  
+      border-top: 1px solid var(--rule);
+
+}
+    .timeline time {
+
+      font-family: var(--heading);
+      font-size: 36px;
+  
+      color: var(--brass);
+  
+      line-height: 1.25;
+
+}
+    .timeline p {
+
+      margin: 10px 0 0;
+  
+      color: var(--muted);
+
+}
+    .data-figure {
+
+      background-color: var(--cypress);
+  
+      padding: clamp(20px, 4vw, 46px);
+  
+      border-top: 3px solid var(--oxblood);
+
+}
+    .chart-description {
+
+      font-family: var(--sans);
+      font-size: 14px;
+  
+      color: var(--muted);
+
+}
+    .chart-slot {
+
+      min-height: 300px;
+  
+      padding: 20px;
+  
+      border: 1px dashed var(--rule);
+  
+      color: var(--cream);
+  
+      font-family: var(--sans);
+      font-size: 14px;
+
+}
+    .chart-slot svg {
+
+      display: block;
+  
+      width: 100%;
+      height: auto;
+
+}
+    .axis text {
+
+      fill: var(--cream);
+  
+      font-family: var(--sans);
+      font-size: 12px;
+
+}
+    .axis path,
+    .axis line {
+      stroke: var(--muted);
+
+}
+    .pull-quote {
+
+      width: min(850px, calc(100% - 40px));
+  
+      margin: 70px auto;
+  
+      padding: 30px 40px;
+  
+      background-color: var(--cypress);
+  
+      border-left: 5px solid var(--oxblood);
+  
+      color: var(--cream);
+  
+      font-family: var(--heading);
+      font-size: 36px;
+      font-style: italic;
+  
+      line-height: 1.4;
+
+}
+    .conclusion {
+
+      border-top: 1px solid var(--rule);
+  
+      padding-top: 60px;
+      padding-bottom: 30px;
+
+}
+    .footer {
+
+      background-color: var(--cypress);
+  
+      border-top: 3px solid var(--oxblood);
+  
+      padding-top: 60px;
+      padding-bottom: 60px;
+  
+      font-size: 16px;
+
+}
+    .footer li {
+
+      margin-bottom: 12px;
+
+}
+    .back {
+
+      display: inline-block;
+  
+      margin-top: 30px;
+  
+      font-family: var(--sans);
+      font-size: 14px;
+
+}
+    @media (max-width: 700px) {
+      body {
+        font-size: 18px;
+    }
+      .masthead {
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+      nav { 
+        gap: 12px;
+    }
+      .hero {
+        padding-top: 65px;
+        padding-bottom: 50px;
+
+    }
+      h1 {
+        font-size: 65px;
+        letter-spacing: -2px;
+
     }
 
+    .chapter-inner,
+    .feature {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+    .chapter-date {
+
+        font-size: 115px;
+
+    }
+
+    .feature blockquote br {
+
+        display: none;
+
+    }
+
+    .timeline li {
+
+        grid-template-columns: 75px 1fr;
+
+        gap: 15px;
+
+    }
+
+    .pull-quote {
+
+        padding: 20px;
+        font-size: 28px;
+
+    }
+
+}
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+    }
+
+}
   </style>
 
 </head>
 
-<body>
-  <div class = "title-container">
-
-    <h1 class="main-title">The Price of Partnership: Pakistan Sovereignty & American Influence</h1>  
-
-
-  </div>
-
-  <div class="gold-divider"></div>
-  <nav class="main-nav">
-    <a href="#agriculture">Agriculture</a>
-    <a href="#education">Education</a>
-    <a href="#health">Health</a>
-    <a href="#population">Population</a>
-    <a href="#industry">Industry</a>
-    <a href="#public-finance">Public Finance</a>
-  </nav>
-  <div class="story-layout">
-    <div class="story-visual">
-      <div id="story-number">01</div>
-      <p id="story-label">A Province of Contrasts</p>
-    </div>
-    <div class="story-text">
-      <div class="story-step"
-        id="agriculture"
-        data-number="01"
-        data-label="Agriculture">
-        <h2>Agriculture</h2>
-        <p>Explore agriculture across Punjab.</p>
-      </div>
-      <div class="story-step"
-        id="education"
-        data-number="02"
-        data-label="Education">
-        <h2>Education</h2>
-        <p>Explore education across Punjab.</p>
-      </div>
-      <div class="story-step"
-        id="health"
-        data-number="03"
-        data-label="Health">
-        <h2>Health</h2>
-        <p>Explore healthcare across Punjab.</p>
-      </div>
-      <div class="story-step"
-        id="population"
-        data-number="04"
-        data-label="Population">
-        <h2>Population</h2>
-        <p>Explore population differences across Punjab.</p>
-      </div>
-      <div class="story-step"
-        id="industry"
-        data-number="05"
-        data-label="Industry">
-        <h2>Industry</h2>
-        <p>Explore different industries across Punjab.</p>
-      </div>
-      <div class="story-step"
-        id="public-finance"
-        data-number="06"
-        data-label="Public Finance">
-        <h2>Public Finance</h2>
-        <p>Explore public finance across Punjab.</p>
-      </div>
-
-      
-
-       
-
-    </div>
-</div>
 
   
 
+<body id="top">
+  <header class="masthead">
+    <nav>
+      <a href="#year-2021">2021</a>
+      <a href="#year-2025">2025</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header class="hero wrap">
+        <p class="eyebrow"> 
+          DIDA 345 Final Project | Fall '26 
+        </p>
+        <h1>
+          The Price of Partnership: <br>
+          Pakistan Sovereignty & American Influence
+        </h1>
+        <p class="byline">
+          By: Malayka Mudassar
+        </p>
+      </header>
+      <section class="prose opening" id="intro">
+        <p class="eyebrow">Prologue</p>
+        <p class="lead">
+                    <!-- Insert your opening paragraph here -->
+        </p>
+        <p>
+                    <!-- Continue your introduction here -->
+        </p>
+      </section>
+      <section id="year-2021">
+        <header class="chapter">
+          <div class="wrap chapter-inner">
+            <div class="chapter-date">
+              2021
+            </div>
+            <div class="prose">
+              <p>
+                        <!-- Your writing -->
+              </p>
+              <p>
+                        <!-- Your writing -->
+              </p>
+            </div>
+            <figure class="feature wrap">
+              <div class="feature-copy">
+                <p class="eyebrow">
+                  June 2021 / From the Archive
+                </p>
+                <blockquote>
+                  “Absolutely<br>not.”
+                </blockquote>
+                <p class="credit"> 
+                  — Imran Khan, Former Pakistani Prime Minister
+                </p>
+                <p class="video-context">
+                  <!-- Add interview context -->
+                </p>
+              </div>
+              <div class="feature-media">
+                <div class="video-frame">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/p8sU90kIG0U"
+                    title="Imran Khan's June 2021 interview"
+                    loading="lazy"
+                    allowfullscreen>
+                    
+                    </iframe>
+                </div>
+                <figcaption>
+                  Source: Axios on HBO, June 2021.
+                  <a href="https://www.youtube.com/watch?v=p8sU90kIG0U"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Watch original interview
+                  </a>
+                </figcaption>
+              </div>
+            </figure>
+            <section>
+              <div class="prose">
+                <p>
+                        <!-- Your writing -->
+                </p>
+                <p>
+                        <!-- Your writing -->
+                </p>
+              </div>
+              <figure class="data-figure wrap">
+                <h3>
+                  [Visualization Title]
+                </h3>
+                <p class="chart-description">
+                  [Description of data]
+                </p>
+                <div class="chart-slot" id="chart-1">
+                  
+                </div>
+                <figcaption>
+                  Source: [Dataset]
+                </figcaption>
+              </figure>
+              <div class="prose">
+                <p>
+                        <!-- Continue your analysis -->
+                </p>
+              </div>
+            </section>
+            <section id="year-2025">
+              <header class="chapter">
+                <div class="wrap chapter-inner">
+                  <div class="chapter-date">
+                    2025
+                  </div>
+                  <div>
+                    <p class="eyebrow">
+                      Chapter 02
+                    </p>
+                    <h2>
+                      [Chapter Title]
+                    </h2>
+                    <p class="chapter-dek">
+                                <!-- Optional subtitle -->
+                    </p>
+                  </div>
+                </div>
+              </header>
+              <div class="prose">
+                <p>
+                        <!-- Your writing -->
+                </p>
+                <p>
+                        <!-- Your writing -->
+                </p>
+              </div>
+              <figure class="data-figure wrap">
+                <p class="eyebrow">
+                  Figure 02
+                </p>
+                <h3>
+                  [Visualization Title]
+                </h3>
+                <p class="chart-description">
+                  [Description of data]
+                </p>
+                <div class="chart-slot" id="chart-2">
 
+                        <!-- Insert D3 visualization here -->
+                </div>
+                <figcaption>
+                  Source: [Dataset]
+                </figcaption>
+              </figure>
+              <div class="prose">
+                <p>
+                        <!-- Your analysis -->
+                </p>
+                <p>
+                        <!-- Your writing -->
+                </p>
+              </div>
+              <figure class="data-figure wrap">
+                <p class="eyebrow">
+                  Figure 03
+                </p>
+                <h3>
+                  [Visualization Title]
+                </h3>
+                <p class="chart-description">
+                  [Description of data]
+                </p>
+                <div class="chart-slot" id="chart-3">
 
-  <div class = "chart-container">
-    <canvas id = chart> </canvas>
-  </div>
-  <footer>
-    <h3 style="text-align:center;"></h3>
-    <a href="#">back to top ↑</a>
-  </footer>
+                        <!-- Insert D3 visualization here -->
+                </div>
+                <figcaption>
+                  Source: [Dataset]
+                </figcaption>
+              </figure>
+              <div class="prose">
+                <p>
+                        <!-- Continue your writing -->
+                </p>
+              </div>
+            </section>
+            <section class="prose conclusion">
+              <p class="eyebrow">
+                Conclusiom
+              </p>
+              <h2>
+                [Conclusion Title]
+              </h2>
+              <p>
+                
+              </p>
+            </section>
+          </article>
+  </main>
+            <footer id="sources" class="footer">
+              <div class="wrap">
+                <ol>
+                  <li>
+                    <a href="https://opendata.com.pk/dataset/punjab-development-statistics-2021-2025">
+                      Punjab Development Statistics (2021–2025)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.youtube.com/watch?v=p8sU90kIG0U">
+                      Imran Khan — June 2021 Interview
+                    </a>
+                  </li>
 
+                <!-- Add remaining sources -->
+                </ol>
+                <a class="back" href="#top">
+                Back to top ↑
+                </a>
+              </div>
+            </footer>
+            
+            <script>
+              const colors = {
+                forest: "#101E17",
+                cypress: "#293B2E",
+                oxblood: "#773B42",
+                brass: "#C4AE88",
+                cream: "#ECE2D3",
 
-  <script>
-    const steps = document.querySelectorAll('.story-step');
-    const number = document.getElementById('story-number');
-    const label = document.getElementById('story-label');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          number.textContent = entry.target.dataset.number;
-          label.textContent = entry.target.dataset.label;
-        }
-    });
-}, {
-      threshold: 0.5
-});
-    steps.forEach(step => observer.observe(step));
+                muted: "#B9C0B2",
+                sage: "#8EA08C"
+              };
+              const yearColors = {
+                "2021": colors.sage,
+                "2025": colors.brass
 
+};
+              const chart1 = d3.select("#chart-1");
+              // Add your D3 code here
+              // =================================
+              // VISUALIZATION 02 — 2025
+              // =================================
 
+              const chart2 = d3.select("#chart-2");
 
+              // Add your D3 code here
 
-  </script>
+              // =================================
+              // VISUALIZATION 03 — COMPARISON
+              // =================================
 
+              const chart3 = d3.select("#chart-3");
 
+              // Add your D3 code here
 
-</body>
-</html>
+             </script>
+          </body>
+          </html>
